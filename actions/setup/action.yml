@@ -1,0 +1,11 @@
+# A decoy. The shared workflow must run its own setup action from the standards commit it is pinned
+# to, never a same-named action in the caller's checkout, so this one fails loudly if it ever runs.
+name: Decoy setup
+description: Fails when the reusable workflow resolves its setup action in the caller's repository.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        echo "::error::The caller's actions/setup ran instead of the one pinned with check.yml."
+        exit 1
